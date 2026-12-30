@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "titulo": "Clean Code",
+    "autor": "Robert C. Martin",
+    "genero": "Programación",
+    "precio": 29.9,
+    "imagen": "https://picsum.photos/seed/cleancode/400/260",
+    "descripcion": "Buenas prácticas para escribir código claro y mantenible."
+  },
+  {
+    "id": 2,
+    "titulo": "El nombre del viento",
+    "autor": "Patrick Rothfuss",
+    "genero": "Fantasía",
+    "precio": 24.5,
+    "imagen": "https://picsum.photos/seed/viento/400/260",
+    "descripcion": "La historia de Kvothe, un joven con un talento extraordinario."
+  },
+  {
+    "id": 3,
+    "titulo": "Dune",
+    "autor": "Frank Herbert",
+    "genero": "Ciencia ficción",
+    "precio": 22.0,
+    "imagen": "https://picsum.photos/seed/dune/400/260",
+    "descripcion": "Una epopeya espacial en el planeta desértico Arrakis."
+  },
+  {
+    "id": 4,
+    "titulo": "Sapiens",
+    "autor": "Yuval Noah Harari",
+    "genero": "Ensayo",
+    "precio": 19.95,
+    "imagen": "https://picsum.photos/seed/sapiens/400/260",
+    "descripcion": "Un recorrido por la historia y evolución de la humanidad."
+  },
+  {
+    "id": 5,
+    "titulo": "1984",
+    "autor": "George Orwell",
+    "genero": "Novela",
+    "precio": 14.9,
+    "imagen": "https://picsum.photos/seed/1984/400/260",
+    "descripcion": "Una distopía sobre la vigilancia y el control del pensamiento."
+  },
+  {
+    "id": 6,
+    "titulo": "El hobbit",
+    "autor": "J. R. R. Tolkien",
+    "genero": "Fantasía",
+    "precio": 18.0,
+    "imagen": "https://picsum.photos/seed/hobbit/400/260",
+    "descripcion": "La aventura de Bilbo Bolsón hacia la Montaña Solitaria."
+  },
+  {
+    "id": 7,
+    "titulo": "You Don't Know JS",
+    "autor": "Kyle Simpson",
+    "genero": "Programación",
+    "precio": 27.5,
+    "imagen": "https://picsum.photos/seed/ydkjs/400/260",
+    "descripcion": "Una guía profunda para entender JavaScript de verdad."
+  },
+  {
+    "id": 8,
+    "titulo": "Fundación",
+    "autor": "Isaac Asimov",
+    "genero": "Ciencia ficción",
+    "precio": 16.5,
+    "imagen": "https://picsum.photos/seed/fundacion/400/260",
+    "descripcion": "La caída de un imperio galáctico y el plan para salvar el conocimiento."
+  },
+  {
+    "id": 9,
+    "titulo": "Hábitos atómicos",
+    "autor": "James Clear",
+    "genero": "Ensayo",
+    "precio": 21.9,
+    "imagen": "https://picsum.photos/seed/habitos/400/260",
+    "descripcion": "Pequeños cambios diarios para conseguir grandes resultados."
+  },
+  {
+    "id": 10,
+    "titulo": "La sombra del viento",
+    "autor": "Carlos Ruiz Zafón",
+    "genero": "Novela",
+    "precio": 23.0,
+    "imagen": "https://picsum.photos/seed/sombra/400/260",
+    "descripcion": "Un misterio literario en la Barcelona de posguerra."
+  },
+  {
+    "id": 11,
+    "titulo": "Ready Player One",
+    "autor": "Ernest Cline",
+    "genero": "Ciencia ficción",
+    "precio": 17.5,
+    "imagen": "https://picsum.photos/seed/rpo/400/260",
+    "descripcion": "Una carrera por un easter egg dentro de un universo virtual."
+  },
+  {
+    "id": 12,
+    "titulo": "El pragmatic programmer",
+    "autor": "Andrew Hunt",
+    "genero": "Programación",
+    "precio": 32.0,
+    "imagen": "https://picsum.photos/seed/pragmatic/400/260",
+    "descripcion": "Consejos prácticos para crecer como desarrollador de software."
+  }
+]

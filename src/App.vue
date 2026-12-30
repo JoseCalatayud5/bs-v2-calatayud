@@ -1,4 +1,11 @@
-<script setup></script>
+<script setup>
+import librosData from './data/libros.json'
+import Buscador from './components/Buscador.vue'
+import Carrito from './components/Carrito.vue'
+import ListaLibros from './components/ListaLibros.vue'
+
+const libros = librosData
+</script>
 
 <template>
   <main class="container py-4">
@@ -10,8 +17,14 @@
       </p>
     </header>
 
-    <div class="alert alert-info mb-0" role="status">
-      Proyecto inicial listo. En los siguientes commits se añadirá el catálogo y el carrito.
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <Buscador />
+        <ListaLibros :libros="libros" />
+      </div>
+      <div class="col-12 col-lg-4">
+        <Carrito />
+      </div>
     </div>
   </main>
 </template>
