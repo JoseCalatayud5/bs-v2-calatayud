@@ -9,6 +9,7 @@ const libros = librosData
 const busqueda = ref('')
 const generoSeleccionado = ref('todos')
 const orden = ref('relevancia')
+const carritoAbierto = ref(false)
 
 const generos = computed(() => {
   return [...new Set(libros.map((libro) => libro.genero))].sort()
@@ -43,27 +44,27 @@ const librosFiltrados = computed(() => {
 
 <template>
   <main class="container py-4">
-    <header class="mb-4">
-      <p class="text-uppercase text-primary fw-semibold mb-1">BS-V2 · Vue + Bootstrap</p>
-      <h1 class="h2 mb-1">Catálogo de libros</h1>
-      <p class="text-body-secondary mb-0">
-        Busca libros, filtra por género y añade tus favoritos al carrito.
-      </p>
+    <header class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+      <div>
+        <p class="text-uppercase text-primary fw-semibold mb-1">BS-V2 · Vue + Bootstrap</p>
+        <h1 class="h2 mb-1">Catálogo de libros</h1>
+        <p class="text-body-secondary mb-0">
+          Busca libros, filtra por género y añade tus favoritos al carrito.
+        </p>
+      </div>
+      <button type="button" class="btn btn-outline-primary" @click="carritoAbierto = true">
+        Ver carrito
+      </button>
     </header>
 
-    <div class="row g-4">
-      <div class="col-12 col-lg-8">
-        <Buscador
-          v-model:busqueda="busqueda"
-          v-model:genero="generoSeleccionado"
-          v-model:orden="orden"
-          :generos="generos"
-        />
-        <ListaLibros :libros="librosFiltrados" />
-      </div>
-      <div class="col-12 col-lg-4">
-        <Carrito />
-      </div>
-    </div>
+    <Buscador
+      v-model:busqueda="busqueda"
+      v-model:genero="generoSeleccionado"
+      v-model:orden="orden"
+      :generos="generos"
+    />
+    <ListaLibros :libros="librosFiltrados" />
+
+    <Carrito :abierto="carritoAbierto" @cerrar="carritoAbierto = false" />
   </main>
 </template>
