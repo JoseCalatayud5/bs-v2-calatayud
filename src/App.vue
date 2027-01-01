@@ -7,17 +7,37 @@ import ListaLibros from './components/ListaLibros.vue'
 
 const libros = librosData
 const busqueda = ref('')
+const generoSeleccionado = ref('todos')
+const orden = ref('relevancia')
+
+const generos = computed(() => {
+  return [...new Set(libros.map((libro) => libro.genero))].sort()
+})
 
 const librosFiltrados = computed(() => {
   const termino = busqueda.value.trim().toLowerCase()
 
-  if (!termino) return libros
+  let resultado = libros.filter((libro) => {
+    const coincideTexto =
+      !termino ||
+      libro.titulo.toLowerCase().includes(termino) ||
+      libro.autor.toLowerCase().includes(termino)
 
-  return libros.filter((libro) => {
-    const titulo = libro.titulo.toLowerCase()
-    const autor = libro.autor.toLowerCase()
-    return titulo.includes(termino) || autor.includes(termino)
+    const coincideGenero =
+      generoSeleccionado.value === 'todos' || libro.genero === generoSeleccionado.value
+
+    return coincideTexto && coincideGenero
   })
+
+  if (orden.value === 'precio-asc') {
+    resultado = [...resultado].sort((a, b) => a.precio - b.precio)
+  }
+
+  if (orden.value === 'precio-desc') {
+    resultado = [...resultado].sort((a, b) => b.precio - a.precio)
+  }
+
+  return resultado
 })
 </script>
 
@@ -33,7 +53,12 @@ const librosFiltrados = computed(() => {
 
     <div class="row g-4">
       <div class="col-12 col-lg-8">
-        <Buscador v-model:busqueda="busqueda" />
+        <Buscador
+          v-model:busqueda="busqueda"
+          v-model:genero="generoSeleccionado"
+          v-model:orden="orden"
+          :generos="generos"
+        />
         <ListaLibros :libros="librosFiltrados" />
       </div>
       <div class="col-12 col-lg-4">
