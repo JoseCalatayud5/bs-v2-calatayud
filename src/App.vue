@@ -10,6 +10,7 @@ const busqueda = ref('')
 const generoSeleccionado = ref('todos')
 const orden = ref('relevancia')
 const carritoAbierto = ref(false)
+const carrito = ref([])
 
 const generos = computed(() => {
   return [...new Set(libros.map((libro) => libro.genero))].sort()
@@ -40,6 +41,18 @@ const librosFiltrados = computed(() => {
 
   return resultado
 })
+
+function agregarAlCarrito(libro) {
+  const item = carrito.value.find((entry) => entry.id === libro.id)
+
+  if (item) {
+    item.cantidad += 1
+  } else {
+    carrito.value.push({ ...libro, cantidad: 1 })
+  }
+
+  carritoAbierto.value = true
+}
 </script>
 
 <template>
@@ -63,8 +76,8 @@ const librosFiltrados = computed(() => {
       v-model:orden="orden"
       :generos="generos"
     />
-    <ListaLibros :libros="librosFiltrados" />
+    <ListaLibros :libros="librosFiltrados" @agregar-carrito="agregarAlCarrito" />
 
-    <Carrito :abierto="carritoAbierto" @cerrar="carritoAbierto = false" />
+    <Carrito :abierto="carritoAbierto" :items="carrito" @cerrar="carritoAbierto = false" />
   </main>
 </template>

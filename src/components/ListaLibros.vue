@@ -7,6 +7,8 @@ defineProps({
     required: true,
   },
 })
+
+const emit = defineEmits(['agregar-carrito'])
 </script>
 
 <template>
@@ -18,7 +20,7 @@ defineProps({
 
     <div class="row g-4">
       <div v-for="libro in libros" :key="libro.id" class="col-12 col-md-6 col-xl-4">
-        <TarjetaLibro :libro="libro" />
+        <TarjetaLibro :libro="libro" @agregar="emit('agregar-carrito', $event)" />
       </div>
     </div>
   </section>

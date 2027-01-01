@@ -4,6 +4,10 @@ defineProps({
     type: Boolean,
     default: false,
   },
+  items: {
+    type: Array,
+    default: () => [],
+  },
 })
 
 const emit = defineEmits(['cerrar'])
@@ -24,7 +28,23 @@ const emit = defineEmits(['cerrar'])
       <button type="button" class="btn-close" aria-label="Cerrar carrito" @click="emit('cerrar')"></button>
     </div>
     <div class="offcanvas-body">
-      <p class="text-body-secondary mb-0">Tu carrito está vacío.</p>
+      <p v-if="items.length === 0" class="text-body-secondary mb-0">Tu carrito está vacío.</p>
+
+      <ul v-else class="list-group list-group-flush">
+        <li
+          v-for="item in items"
+          :key="item.id"
+          class="list-group-item px-0 d-flex justify-content-between align-items-start gap-3"
+        >
+          <div>
+            <p class="fw-semibold mb-1">{{ item.titulo }}</p>
+            <p class="text-body-secondary small mb-0">
+              {{ item.cantidad }} x {{ item.precio.toFixed(2) }} €
+            </p>
+          </div>
+          <span class="fw-semibold">{{ (item.precio * item.cantidad).toFixed(2) }} €</span>
+        </li>
+      </ul>
     </div>
   </div>
 
