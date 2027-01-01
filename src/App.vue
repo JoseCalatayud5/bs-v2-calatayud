@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import librosData from './data/libros.json'
 import Buscador from './components/Buscador.vue'
 import Carrito from './components/Carrito.vue'
@@ -7,6 +7,18 @@ import ListaLibros from './components/ListaLibros.vue'
 
 const libros = librosData
 const busqueda = ref('')
+
+const librosFiltrados = computed(() => {
+  const termino = busqueda.value.trim().toLowerCase()
+
+  if (!termino) return libros
+
+  return libros.filter((libro) => {
+    const titulo = libro.titulo.toLowerCase()
+    const autor = libro.autor.toLowerCase()
+    return titulo.includes(termino) || autor.includes(termino)
+  })
+})
 </script>
 
 <template>
@@ -22,7 +34,7 @@ const busqueda = ref('')
     <div class="row g-4">
       <div class="col-12 col-lg-8">
         <Buscador v-model:busqueda="busqueda" />
-        <ListaLibros :libros="libros" />
+        <ListaLibros :libros="librosFiltrados" />
       </div>
       <div class="col-12 col-lg-4">
         <Carrito />
