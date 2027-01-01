@@ -1,16 +1,40 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import librosData from './data/libros.json'
 import Buscador from './components/Buscador.vue'
 import Carrito from './components/Carrito.vue'
 import ListaLibros from './components/ListaLibros.vue'
+
+const CARRITO_STORAGE_KEY = 'bs-v2-carrito'
+
+function cargarCarrito() {
+  try {
+    const raw = localStorage.getItem(CARRITO_STORAGE_KEY)
+    if (!raw) return []
+
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
 
 const libros = librosData
 const busqueda = ref('')
 const generoSeleccionado = ref('todos')
 const orden = ref('relevancia')
 const carritoAbierto = ref(false)
-const carrito = ref([])
+const carrito = ref(cargarCarrito())
+const paginaActual = ref(1)
+const librosPorPagina = 6
+
+watch(
+  carrito,
+  (valor) => {
+    localStorage.setItem(CARRITO_STORAGE_KEY, JSON.stringify(valor))
+  },
+  { deep: true },
+)
 
 const generos = computed(() => {
   return [...new Set(libros.map((libro) => libro.genero))].sort()
@@ -40,6 +64,23 @@ const librosFiltrados = computed(() => {
   }
 
   return resultado
+})
+
+const totalPaginas = computed(() => {
+  return Math.max(1, Math.ceil(librosFiltrados.value.length / librosPorPagina))
+})
+
+const librosPaginados = computed(() => {
+  const inicio = (paginaActual.value - 1) * librosPorPagina
+  return librosFiltrados.value.slice(inicio, inicio + librosPorPagina)
+})
+
+watch([busqueda, generoSeleccionado, orden], () => {
+  paginaActual.value = 1
+})
+
+watch(totalPaginas, (valor) => {
+  if (paginaActual.value > valor) paginaActual.value = valor
 })
 
 const totalCarrito = computed(() => {
@@ -73,6 +114,11 @@ function decrementarCantidad(id) {
     carrito.value = carrito.value.filter((entry) => entry.id !== id)
   }
 }
+
+function cambiarPagina(pagina) {
+  if (pagina < 1 || pagina > totalPaginas.value) return
+  paginaActual.value = pagina
+}
 </script>
 
 <template>
@@ -96,7 +142,14 @@ function decrementarCantidad(id) {
       v-model:orden="orden"
       :generos="generos"
     />
-    <ListaLibros :libros="librosFiltrados" @agregar-carrito="agregarAlCarrito" />
+    <ListaLibros
+      :libros="librosPaginados"
+      :total-resultados="librosFiltrados.length"
+      :pagina-actual="paginaActual"
+      :total-paginas="totalPaginas"
+      @agregar-carrito="agregarAlCarrito"
+      @cambiar-pagina="cambiarPagina"
+    />
 
     <Carrito
       :abierto="carritoAbierto"
