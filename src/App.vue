@@ -1,10 +1,12 @@
 <script setup>
+import { ref } from 'vue'
 import librosData from './data/libros.json'
 import Buscador from './components/Buscador.vue'
 import Carrito from './components/Carrito.vue'
 import ListaLibros from './components/ListaLibros.vue'
 
 const libros = librosData
+const busqueda = ref('')
 </script>
 
 <template>
@@ -19,7 +21,7 @@ const libros = librosData
 
     <div class="row g-4">
       <div class="col-12 col-lg-8">
-        <Buscador />
+        <Buscador v-model:busqueda="busqueda" />
         <ListaLibros :libros="libros" />
       </div>
       <div class="col-12 col-lg-4">
