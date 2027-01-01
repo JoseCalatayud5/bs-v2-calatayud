@@ -42,6 +42,10 @@ const librosFiltrados = computed(() => {
   return resultado
 })
 
+const totalCarrito = computed(() => {
+  return carrito.value.reduce((acc, item) => acc + item.precio * item.cantidad, 0)
+})
+
 function agregarAlCarrito(libro) {
   const item = carrito.value.find((entry) => entry.id === libro.id)
 
@@ -52,6 +56,22 @@ function agregarAlCarrito(libro) {
   }
 
   carritoAbierto.value = true
+}
+
+function incrementarCantidad(id) {
+  const item = carrito.value.find((entry) => entry.id === id)
+  if (item) item.cantidad += 1
+}
+
+function decrementarCantidad(id) {
+  const item = carrito.value.find((entry) => entry.id === id)
+  if (!item) return
+
+  if (item.cantidad > 1) {
+    item.cantidad -= 1
+  } else {
+    carrito.value = carrito.value.filter((entry) => entry.id !== id)
+  }
 }
 </script>
 
@@ -78,6 +98,13 @@ function agregarAlCarrito(libro) {
     />
     <ListaLibros :libros="librosFiltrados" @agregar-carrito="agregarAlCarrito" />
 
-    <Carrito :abierto="carritoAbierto" :items="carrito" @cerrar="carritoAbierto = false" />
+    <Carrito
+      :abierto="carritoAbierto"
+      :items="carrito"
+      :total="totalCarrito"
+      @cerrar="carritoAbierto = false"
+      @incrementar="incrementarCantidad"
+      @decrementar="decrementarCantidad"
+    />
   </main>
 </template>
